@@ -1,0 +1,319 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  a4paper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage[top=20mm,left=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+
+
+/* ============================================ STYLES PERSONNALISÉS
+POUR RAPPORT QUARTO Crise Hydrique Tunisie
+============================================ */
+
+/* Variables globales */ :root \{ --primary-color: \#2563eb;
+--secondary-color: \#0ea5e9; --accent-color: \#f59e0b; --danger-color:
+\#ef4444; --success-color: \#10b981; --dark-color: \#1e293b; --light-bg:
+\#f8fafc; \}
+
+/* Corps du document */ body \{ font-family: `Segoe UI', Tahoma, Geneva,
+Verdana, sans-serif; line-height: 1.8; color: \#1e293b; \}
+
+/* Titres */ h1, h2, h3, h4 \{ font-weight: 700; margin-top: 2rem;
+margin-bottom: 1rem; \}
+
+h1 \{ color: var(--primary-color); border-bottom: 4px solid
+var(--accent-color); padding-bottom: 0.5rem; \}
+
+h2 \{ color: var(--secondary-color); border-left: 5px solid
+var(--accent-color); padding-left: 1rem; \}
+
+h3 \{ color: var(--dark-color); \}
+
+/* Callout boxes - style amélioré */ .callout \{ border-radius: 8px;
+padding: 1.5rem; margin: 1.5rem 0; border-left: 5px solid; box-shadow: 0
+2px 8px rgba(0,0,0,0.1); \}
+
+.callout-warning \{ background: linear-gradient(135deg, \#fee2e2,
+\#fecaca); border-color: var(--danger-color); \}
+
+.callout-note \{ background: linear-gradient(135deg, \#dbeafe,
+\#bfdbfe); border-color: var(--primary-color); \}
+
+.callout-tip \{ background: linear-gradient(135deg, \#d1fae5, \#a7f3d0);
+border-color: var(--success-color); \}
+
+.callout-important \{ background: linear-gradient(135deg, \#fef3c7,
+\#fde68a); border-color: var(--accent-color); \}
+
+.callout-title \{ font-weight: 700; font-size: 1.1rem; margin-bottom:
+0.5rem; \}
+
+/* Tables */ table \{ width: 100\%; border-collapse: collapse; margin:
+1.5rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px;
+overflow: hidden; \}
+
+thead \{ background: var(--primary-color); color: white; \}
+
+th \{ padding: 1rem; text-align: left; font-weight: 600; \}
+
+td \{ padding: 0.75rem 1rem; border-bottom: 1px solid \#e2e8f0; \}
+
+tbody tr:hover \{ background: var(--light-bg); \}
+
+tbody tr:nth-child(even) \{ background: \#f8fafc; \}
+
+/* Figures et graphiques */ figure \{ margin: 2rem 0; text-align:
+center; \}
+
+figcaption \{ font-style: italic; color: \#64748b; margin-top: 0.5rem;
+font-size: 0.95rem; \}
+
+/* Diagrammes Mermaid */ .mermaid \{ background: white; padding: 2rem;
+border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 2rem
+0; \}
+
+/* Code blocks */ pre \{ background: \#1e293b; color: \#e2e8f0; padding:
+1.5rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; \}
+
+code \{ background: \#f1f5f9; padding: 0.2rem 0.4rem; border-radius:
+4px; font-size: 0.9em; color: \#e11d48; \}
+
+/* Table des matières */ \#TOC \{ background: var(--light-bg); padding:
+1.5rem; border-radius: 8px; border: 1px solid \#e2e8f0; \}
+
+\#TOC ul \{ list-style: none; padding-left: 1rem; \}
+
+\#TOC a \{ color: var(--dark-color); text-decoration: none; transition:
+color 0.3s ease; \}
+
+\#TOC a:hover \{ color: var(--primary-color); \}
+
+/* Liens */ a \{ color: var(--primary-color); text-decoration: none;
+transition: color 0.3s ease; \}
+
+a:hover \{ color: var(--secondary-color); text-decoration: underline; \}
+
+/* Listes */ ul, ol \{ margin: 1rem 0; padding-left: 2rem; \}
+
+li \{ margin-bottom: 0.5rem; \}
+
+/* Blockquotes */ blockquote \{ border-left: 5px solid
+var(--accent-color); padding-left: 1.5rem; margin: 1.5rem 0; font-style:
+italic; color: \#64748b; \}
+
+/* Séparateurs */ hr \{ border: none; border-top: 2px solid \#e2e8f0;
+margin: 2rem 0; \}
+
+/* En-tête du document */ header \{ text-align: center; padding: 2rem 0;
+border-bottom: 3px solid var(--accent-color); margin-bottom: 2rem; \}
+
+.title \{ color: var(--primary-color); font-size: 2.5rem; font-weight:
+700; margin-bottom: 0.5rem; \}
+
+.subtitle \{ color: var(--secondary-color); font-size: 1.3rem;
+margin-bottom: 1rem; \}
+
+.author, .date \{ color: \#64748b; font-size: 1rem; \}
+
+/* Navigation sections */ .level1 \{ margin-top: 3rem; padding-top:
+2rem; border-top: 2px solid \#e2e8f0; \}
+
+/* Boutons et éléments interactifs */ button, .btn \{ background:
+var(--primary-color); color: white; padding: 0.5rem 1rem; border: none;
+border-radius: 6px; cursor: pointer; transition: background 0.3s ease;
+\}
+
+button:hover, .btn:hover \{ background: var(--secondary-color); \}
+
+/* Responsive */ (\textbf{media?}) (max-width: 768px) \{ body \{
+font-size: 0.95rem; \}
+
+h1 \{ font-size: 1.8rem; \}
+
+h2 \{ font-size: 1.5rem; \}
+
+table \{ font-size: 0.9rem; \}
+
+.callout \{ padding: 1rem; \} \}
+
+/* Amélioration des graphiques ggplot2 */ img \{ max-width: 100\%;
+height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+\}
+
+/* Style pour les nombres et statistiques */ .stat-value \{ font-size:
+2rem; font-weight: 700; color: var(--primary-color); \}
+
+/* Footer */ footer \{ margin-top: 3rem; padding-top: 2rem; border-top:
+2px solid \#e2e8f0; text-align: center; color: \#64748b; font-size:
+0.9rem; \}
+
+/* Impression */ (\textbf{media?}) print \{ body \{ font-size: 11pt; \}
+
+.callout \{ break-inside: avoid; \}
+
+figure \{ break-inside: avoid; \} \}
+
+
+
+
+\end{document}

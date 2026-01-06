@@ -13,7 +13,8 @@
     "03-discharge-elbe.html": "41c23762"
   },
   "qmd/04-distributions-leaves.qmd": {
-    "04-distributions-leaves.html": "edf5874f"
+    "04-distributions-leaves.html": "edf5874f",
+    "04-distributions-leaves.tex": "4d7cdee8"
   },
   "qmd/05-distributions-fruits-tidyverse.qmd": {
     "05-distributions-fruits-tidyverse.html": "1dd204f5"
@@ -59,6 +60,7 @@
     "temp3.html": "c88b5a66"
   },
   "qmd/temp4.qmd": {
-    "temp4.html": "091479b2"
+    "temp4.html": "091479b2",
+    "temp4.tex": "e9a82fb7"
   }
 }

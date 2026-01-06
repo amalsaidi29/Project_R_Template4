@@ -1,0 +1,670 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  a4paper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage[top=20mm,left=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={04-Distribution and Confidence Intervals of Maple Leaf Samples},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{04-Distribution and Confidence Intervals of Maple Leaf Samples}
+\author{}
+\date{2025-11-04}
+\begin{document}
+\maketitle
+
+
+\section{Introduction}\label{introduction}
+
+The example aims to demonstrate estimation and interpretation of
+prediction intervals and confidence intervals. At the end, the two
+samples are compared with respect to variance and mean values.
+
+The experimental hypotheses is, that the sampling strategy has an
+influence on the parameters of the distribution, i.e.~that a sampling
+bias may occur. Here we leave it open, if the ``subjective sampling''
+strategy prefers bigger or smaller leaves or if it has an influence on
+variance. The result is to be visualized with bar charts and box plots.
+We use the \textbf{leave width} as an example, an analysis of the other
+variables is left as an optional exercise.
+
+We can now derive the following statistical hypotheses \textbf{about the
+variance:}
+
+\begin{itemize}
+\tightlist
+\item
+  \(H_0\): The variance of both samples is the same.
+\item
+  \(H_a\): The samples have different variance.
+\end{itemize}
+
+\textbf{and about the mean:}
+
+\begin{itemize}
+\tightlist
+\item
+  \(H_0\): The mean of both samples is the same.
+\item
+  \(H_a\): The mean values of the samples are different.
+\end{itemize}
+
+\section{Material and Methods}\label{material-and-methods}
+
+The data set consists of two samples of maple leaves (\emph{Acer
+platanoides}), sampled in front of the institute building (Fig. 1).
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{../img/leaves.jpg}
+
+}
+
+\caption{Fig 1.: Maple leaves in front of the institute}
+
+\end{figure}%
+
+The two samples were collected with different sampling strategies:
+
+\begin{itemize}
+\tightlist
+\item
+  HYB: hydrobiology group, got random sample from the supervisor
+\item
+  HSE: hydroscience group, had the freedom to collect their leaves
+  themselves
+\end{itemize}
+
+Then length, width and stalk length were measured in millimeters with a
+ruler (Fig. 2) and the data collected in a spreadsheet table and a
+csv-file.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.25\linewidth,height=\textheight,keepaspectratio]{../img/leaves_measures.png}
+
+}
+
+\caption{Fig 2.: Sample measures of maple leaves. Note that the stalk
+length does not include length of the leaf blade.}
+
+\end{figure}%
+
+The statistical analysis is performed with the \textbf{R} software for
+statistical computing and graphics (R Core Team, 2024).
+
+\section{Data Analysis}\label{data-analysis}
+
+\subsection{Prepare and inspect data}\label{prepare-and-inspect-data}
+
+The data set is available from your local learning management system
+(LMS, e.g.~OPAL at TU Dresden) or publicly from
+\url{https://tpetzoldt.github.io/datasets/data/leaves.csv}.
+
+\begin{itemize}
+\tightlist
+\item
+  Download the data set \texttt{leaves.csv} and use one of RStudio's
+  ``Import Dataset'' wizards.
+\item
+  Alternative: use \texttt{read.csv()}.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#  ... do it}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  plot everything, just for testing:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(leaves)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  First, let's apply a traditional approach and split \texttt{leaves} in
+  two separate tables for the samples HSE and MHYB:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hyb }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(leaves, group }\SpecialCharTok{==} \StringTok{"HYB"}\NormalTok{)}
+\NormalTok{hse }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(leaves, group }\SpecialCharTok{==} \StringTok{"HSE"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Then, compare leaf \textbf{width} of both groups graphically:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width, hyb}\SpecialCharTok{$}\NormalTok{width, }\AttributeTok{names=}\FunctionTok{c}\NormalTok{(}\StringTok{"HSE"}\NormalTok{, }\StringTok{"HYB"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Check distribution}\label{check-distribution}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# use \textasciigrave{}hist\textasciigrave{}, \textasciigrave{}qqnorm\textasciigrave{}, \textasciigrave{}qqline\textasciigrave{}}
+\CommentTok{\# ...}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Sample statistics and prediction
+interval}\label{sample-statistics-and-prediction-interval}
+
+In a first analysis, we want to estimate the interval that covers 95\%
+of leaves, defined by their width. As a first method, we take the
+\textbf{empirical quantiles} directly from the data. The method is also
+called ``\textbf{nonparametric},'' because we don't calculate mean and
+standard deviation and do not assume a normal or any other distribution.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{quantile}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width, }\AttributeTok{p =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.025}\NormalTok{, }\FloatTok{0.975}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+Now, we compare this empirical result with a method that relies on a
+specific distribution. If our initial graphical visualization (e.g., the
+histogram) suggests the data is reasonably symmetric and bell-shaped, we
+can proceed with a parametric assumption.
+
+We first calculate mean, sd, N and se for ``hse'' data set:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hse.mean }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width)}
+\NormalTok{hse.sd   }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width)}
+\NormalTok{hse.N    }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width)}
+\NormalTok{hse.se   }\OtherTok{\textless{}{-}}\NormalTok{ hse.sd}\SpecialCharTok{/}\FunctionTok{sqrt}\NormalTok{(hse.N)}
+\end{Highlighting}
+\end{Shaded}
+
+Then we estimate an approximate two-sided 95\% \textbf{prediction
+interval} (\(PI\)) for the sample using a simplified approach based on
+the quantiles of the theoretical normal distribution
+(\(z_{\alpha/2} \approx 1.96\)) and the sample parameters mean
+\(\bar{x}\) and standard deviation (\(s\)):
+
+\[
+PI = \bar{x} \pm z \cdot s
+\]
+
+This is the interval where we would predict a new single observation to
+fall with 95\% confidence.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hse}\FloatTok{.95} \OtherTok{\textless{}{-}}\NormalTok{ hse.mean }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.96}\NormalTok{, }\FloatTok{1.96}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ hse.sd}
+\NormalTok{hse}\FloatTok{.95}
+\end{Highlighting}
+\end{Shaded}
+
+Instead of using 1.96, we could also use the quantile function
+\texttt{qnorm(0.975)} for the upper interval or
+\texttt{qnorm(c(0.025,\ 0.975))} for the lower and upper in parallel:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hse}\FloatTok{.95} \OtherTok{\textless{}{-}}\NormalTok{ hse.mean }\SpecialCharTok{+} \FunctionTok{qnorm}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.025}\NormalTok{, }\FloatTok{0.975}\NormalTok{)) }\SpecialCharTok{*}\NormalTok{ hse.sd}
+\NormalTok{hse}\FloatTok{.95}
+\end{Highlighting}
+\end{Shaded}
+
+Now we plot the data and indicate the 95\% interval:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =}\NormalTok{ hse}\FloatTok{.95}\NormalTok{, }\AttributeTok{col=}\StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\ldots{} and the same as histogram:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{hist}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ hse}\FloatTok{.95}\NormalTok{, }\AttributeTok{col=}\StringTok{"red"}\NormalTok{)}
+\FunctionTok{rug}\NormalTok{(hse}\SpecialCharTok{$}\NormalTok{width, }\AttributeTok{col=}\StringTok{"blue"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Confidence interval of the
+mean}\label{confidence-interval-of-the-mean}
+
+The \textbf{confidence interval} (\(CI\)) of the mean tells us how
+precise a mean value was estimated from data. If the sample size is
+``large enough'', the distribution of the raw data does not necessarily
+need to be normal, because then mean values tend to approximate a normal
+distribution due to the \textbf{central limit theorem}.
+
+The formula for the CI of the mean is:
+\[CI = \bar{x} \pm t_{\alpha/2, n-1} \cdot \frac{s}{\sqrt{N}}\]
+
+\subsubsection{Confidence interval of the mean for the ``hse''
+data}\label{confidence-interval-of-the-mean-for-the-hse-data}
+
+\textbf{Task:} Calculate the confidence interval of the mean value of
+the ``hse'' data set using the quantile function (\texttt{qt}) of the
+t-distribution\footnote{as the sample size is not too small, you may
+  also compare this with 1.96 or 2.0}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{hse.ci }\OtherTok{\textless{}{-}}\NormalTok{ hse.mean }\SpecialCharTok{+} \FunctionTok{qt}\NormalTok{(}\AttributeTok{p =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.025}\NormalTok{, }\FloatTok{0.975}\NormalTok{), }\AttributeTok{df =}\NormalTok{ hse.N }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ hse.se}
+\end{Highlighting}
+\end{Shaded}
+
+Now indicate the confidence interval of the mean in the histogram.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ hse.ci, }\AttributeTok{col=}\StringTok{"magenta"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Confidence interval for the mean of the ``hyb''
+data}\label{confidence-interval-for-the-mean-of-the-hyb-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#  Do the same for the "hyb" data, calculate mean, sd, N, se and ci.}
+\CommentTok{\# ...}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Discussion: Comparison and
+interpretation}\label{discussion-comparison-and-interpretation}
+
+Explain the fundamental statistical reason why the 95\% Prediction
+Interval (PI) for the leaf width is always significantly wider than the
+95\% Confidence Interval (CI) for the mean leaf width, even though both
+intervals are calculated from the same data set (hse).
+
+\subsection{Comparison of the samples}\label{comparison-of-the-samples}
+
+To compare the two samples. we already created box plots at the
+beginning. Instead of a boxplot, we can also use a bar chart with
+confidence intervals.\\
+This can be done with the add-on package \textbf{gplots} (not to be
+confused with \textbf{ggplot}):
+
+\textbf{Solution A) with package gplots}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(}\StringTok{"gplots"}\NormalTok{)}
+\FunctionTok{barplot2}\NormalTok{(}\AttributeTok{height =} \FunctionTok{c}\NormalTok{(hyb.mean, hse.mean),}
+         \AttributeTok{ci.l   =} \FunctionTok{c}\NormalTok{(hyb.ci[}\DecValTok{1}\NormalTok{], hse.ci[}\DecValTok{1}\NormalTok{]),}
+         \AttributeTok{ci.u   =} \FunctionTok{c}\NormalTok{(hyb.ci[}\DecValTok{2}\NormalTok{], hse.ci[}\DecValTok{2}\NormalTok{]),}
+         \AttributeTok{plot.ci =} \ConstantTok{TRUE}\NormalTok{,}
+         \AttributeTok{names.arg=}\FunctionTok{c}\NormalTok{(}\StringTok{"Hyb"}\NormalTok{, }\StringTok{"HSE"}\NormalTok{)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Solution B) without add-on packages (optional)}
+
+Here we use a standard bar chart, and line segments for the error bars.
+One small problem arises, because \texttt{barplot} creates an own
+x-scaling. The good news is, that \texttt{barplot} returns its x-scale.
+We can store it in a variable, e.g.~\texttt{x} that can then be used in
+subsequent code.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{barplot}\NormalTok{(}\FunctionTok{c}\NormalTok{(hyb.mean, hse.mean),}
+  \AttributeTok{names.arg=}\FunctionTok{c}\NormalTok{(}\StringTok{"HYB"}\NormalTok{, }\StringTok{"HSE"}\NormalTok{), }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{150}\NormalTok{))}
+\FunctionTok{segments}\NormalTok{(}\AttributeTok{x0=}\NormalTok{x[}\DecValTok{1}\NormalTok{], }\AttributeTok{y0=}\NormalTok{hyb.ci[}\DecValTok{1}\NormalTok{], }\AttributeTok{y1=}\NormalTok{hyb.ci[}\DecValTok{2}\NormalTok{], }\AttributeTok{lwd=}\DecValTok{2}\NormalTok{)}
+\FunctionTok{segments}\NormalTok{(}\AttributeTok{x0=}\NormalTok{x[}\DecValTok{2}\NormalTok{], }\AttributeTok{y0=}\NormalTok{hse.ci[}\DecValTok{1}\NormalTok{], }\AttributeTok{y1=}\NormalTok{hse.ci[}\DecValTok{2}\NormalTok{], }\AttributeTok{lwd=}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Is the difference between the samples statistically
+significant?}\label{is-the-difference-between-the-samples-statistically-significant}
+
+In the following, we compare the two samples with t- and F-Tests.
+
+\textbf{Hypotheses:}
+
+\textbf{\(H_0\)}: Both samples have the same mean width and variance.
+
+\textbf{\(H_A\):} The mean width (and possibly also the variance) differ
+because of more subjective sampling of HSE students. They may have
+prefered bigger or the nice small leaves.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(width }\SpecialCharTok{\textasciitilde{}}\NormalTok{ group, }\AttributeTok{data =}\NormalTok{ leaves)}
+\end{Highlighting}
+\end{Shaded}
+
+Perform also the classical t-test (\texttt{var.equal=TRUE}) and the
+F-test (\texttt{var.test}). Calculate absolute and relative effect size
+(mean differences) and interpret the results of all 3 tests.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# var.test(...)}
+\CommentTok{\# t.test(...)}
+\CommentTok{\# ...}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Appendix}\label{appendix}
+
+The following is optional for all who feel underchallenged or just want
+to learn more.
+
+\subsection{\texorpdfstring{Calculation of summary statistics with
+\textbf{dplyr}}{Calculation of summary statistics with dplyr}}\label{calculation-of-summary-statistics-with-dplyr}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(}\StringTok{"dplyr"}\NormalTok{)}
+\NormalTok{leaves }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"leaves.csv"}\NormalTok{)}
+
+\NormalTok{stats }\OtherTok{\textless{}{-}}
+\NormalTok{  leaves }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{group\_by}\NormalTok{(group) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{summarize}\NormalTok{(}\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(width), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(width),}
+              \AttributeTok{N =} \FunctionTok{length}\NormalTok{(width), }\AttributeTok{se =}\NormalTok{ sd}\SpecialCharTok{/}\FunctionTok{sqrt}\NormalTok{(N),}
+              \AttributeTok{lwr =}\NormalTok{ mean }\SpecialCharTok{+} \FunctionTok{qt}\NormalTok{(}\AttributeTok{p =} \FloatTok{0.025}\NormalTok{, }\AttributeTok{df =}\NormalTok{ N}\DecValTok{{-}1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ se,}
+              \AttributeTok{upr =}\NormalTok{ mean }\SpecialCharTok{+} \FunctionTok{qt}\NormalTok{(}\AttributeTok{p =} \FloatTok{0.975}\NormalTok{, }\AttributeTok{df =}\NormalTok{ N}\DecValTok{{-}1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ se}
+\NormalTok{             )}
+
+\NormalTok{stats}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{\texorpdfstring{Barchart and errorbars with
+\textbf{ggplot2}}{Barchart and errorbars with ggplot2}}\label{barchart-and-errorbars-with-ggplot2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(}\StringTok{"ggplot2"}\NormalTok{)}
+\NormalTok{stats }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{group, }\AttributeTok{y=}\NormalTok{mean, }\AttributeTok{min=}\NormalTok{lwr, }\AttributeTok{max=}\NormalTok{upr))  }\SpecialCharTok{+}
+    \FunctionTok{geom\_col}\NormalTok{() }\SpecialCharTok{+} \FunctionTok{geom\_errorbar}\NormalTok{(}\AttributeTok{width=}\FloatTok{0.2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{A footnote about prediction
+intervals}\label{a-footnote-about-prediction-intervals}
+
+The simplified \(\bar{x} \pm z \cdot s\) formula used above is an
+approximation. A statistically rigorous 95\% prediction interval,
+especially for smaller samples, needs two corrections.
+
+First, we would use the \textbf{t-distribution} with the quantile
+\(t_{\alpha/2, n-1}\) (or \texttt{qt(alpha/2,\ n-1)} in R) instead of
+the normal quantiles (\(\pm 1.96\)). Then we add a term \(\sqrt{1+1/N}\)
+that corrects for the sample parameters. The full formula for a single
+future observation is then:
+
+\[\text{PI} = \bar{x} \pm t_{\alpha/2, n-1} \cdot s \cdot \sqrt{1 + \frac{1}{N}}\]
+
+The prediction interval is related to the so-called ``tolerance
+interval''. Both are the same if the population parameters
+\(\mu, \sigma\) are known or the sample size is very big. However, there
+are theoretical and practical differences in case of small sample size.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-RCore}
+R Core Team. (2024). \emph{R: A language and environment for statistical
+computing}. R Foundation for Statistical Computing.
+\url{https://www.R-project.org/}
+
+\end{CSLReferences}
+
+
+
+
+\end{document}
